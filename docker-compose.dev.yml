@@ -1,0 +1,77 @@
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: aerchain-mongodb-dev
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: aerchain
+    volumes:
+      - mongodb_data_dev:/data/db
+      - mongodb_config_dev:/data/configdb
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - aerchain-network-dev
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    container_name: aerchain-backend-dev
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: development
+      MONGODB_URI: mongodb://mongodb:27017/aerchain
+      FRONTEND_URL: http://localhost:3001
+      BACKEND_URL: http://localhost:3000
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+      - /app/dist
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    command: npm run dev
+    networks:
+      - aerchain-network-dev
+
+  frontend:
+    build:
+      context: ./aerchain frontend
+      dockerfile: Dockerfile.dev
+      args:
+        VITE_API_URL: http://localhost:3000
+    container_name: aerchain-frontend-dev
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./aerchain frontend:/app
+      - /app/node_modules
+      - /app/dist
+    depends_on:
+      - backend
+    command: npm run dev
+    networks:
+      - aerchain-network-dev
+
+volumes:
+  mongodb_data_dev:
+    driver: local
+  mongodb_config_dev:
+    driver: local
+
+networks:
+  aerchain-network-dev:
+    driver: bridge
+

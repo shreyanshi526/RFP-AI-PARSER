@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RFP Request</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px 5px 0 0;
+        }
+        .content {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-top: none;
+        }
+        .section {
+            margin-bottom: 20px;
+        }
+        .section-title {
+            font-weight: bold;
+            color: #4CAF50;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Request for Proposal (RFP)</h1>
+    </div>
+    <div class="content">
+        <p>Dear <%= vendorName %>,</p>
+        
+        <p>We are pleased to invite you to submit a proposal for the following procurement opportunity:</p>
+        
+        <div class="section">
+            <div class="section-title">RFP ID:</div>
+            <p><strong>[RFP-<%= rfpId %>]</strong></p>
+            <p style="font-size: 12px; color: #666; margin-top: 5px;">Please include this RFP ID in your reply</p>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">RFP Title:</div>
+            <p><%= rfpTitle %></p>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">Description:</div>
+            <p><%= description %></p>
+        </div>
+        
+        <% if (requirements && requirements.length > 0) { %>
+        <div class="section">
+            <div class="section-title">Requirements:</div>
+            <ul>
+                <% requirements.forEach(function(req) { %>
+                    <li><%= req %></li>
+                <% }); %>
+            </ul>
+        </div>
+        <% } %>
+        
+        <% if (budget) { %>
+        <div class="section">
+            <div class="section-title">Budget:</div>
+            <p>$<%= budget %></p>
+        </div>
+        <% } %>
+        
+        <% if (deadline) { %>
+        <div class="section">
+            <div class="section-title">Submission Deadline:</div>
+            <p><%= deadline %></p>
+        </div>
+        <% } %>
+        
+        <% if (deliveryDate) { %>
+        <div class="section">
+            <div class="section-title">Required Delivery Date:</div>
+            <p><%= deliveryDate %></p>
+        </div>
+        <% } %>
+        
+        <% if (paymentTerms) { %>
+        <div class="section">
+            <div class="section-title">Payment Terms:</div>
+            <p><%= paymentTerms %></p>
+        </div>
+        <% } %>
+        
+        <p>Please submit your proposal by replying to this email with your detailed response, including pricing, terms, and any relevant attachments.</p>
+        
+        <p>We look forward to receiving your proposal.</p>
+        
+        <p>Best regards,<br>Procurement Team</p>
+    </div>
+    <div class="footer">
+        <p>This is an automated message from the RFP Management System.</p>
+    </div>
+</body>
+</html>
+
